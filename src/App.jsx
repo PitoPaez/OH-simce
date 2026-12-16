@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import './App.css';
-import { EJES, EJERCICIOS } from './data/ejercicios.js';
-import { combinarEjercicios, pedirEjercicios } from './lib/api.js';
+import { obtenerEjercicios } from './services/ejercicioService.js';
+import { obtenerAsignaturas } from './services/asignaturaService.js';
 import Inicio from './components/Inicio.jsx';
 import Practica from './components/Practica.jsx';
 import Resumen from './components/Resumen.jsx';
@@ -34,12 +34,12 @@ function mezclar(lista) {
   return copia;
 }
 
-function crearSesion(ejeId, ejercicios) {
+function crearSesion(ejeId, ejercicios, ejes) {
   if (ejeId) {
-    const eje = EJES.find((e) => e.id === ejeId);
+    const eje = ejes.find((e) => e.id === ejeId);
     return {
       ejeId,
-      titulo: eje.nombre,
+      titulo: eje ? eje.nombre : ejeId,
       ejercicios: ejercicios.filter((e) => e.eje === ejeId),
       clave: Date.now(),
     };
@@ -57,23 +57,31 @@ function App() {
   const [sesion, setSesion] = useState(null);
   const [resultados, setResultados] = useState([]);
   const [dominados, setDominados] = useState(leerProgreso);
-  // Parte con las preguntas del frontend; si el backend responde, se combinan con las suyas.
-  const [ejercicios, setEjercicios] = useState(EJERCICIOS);
+  const [ejercicios, setEjercicios] = useState([]);
+  const [ejes, setEjes] = useState([]);
 
   useEffect(() => {
-    pedirEjercicios()
+    obtenerAsignaturas()
+      .then((lista) => {
+        if (Array.isArray(lista)) setEjes(lista);
+      })
+      .catch((error) => {
+        console.info('Error al cargar asignaturas:', error.message);
+      });
+
+    obtenerEjercicios()
       .then((remotos) => {
-        if (remotos.length > 0) {
-          setEjercicios(combinarEjercicios(EJERCICIOS, remotos, EJES.map((e) => e.id)));
+        if (Array.isArray(remotos) && remotos.length > 0) {
+          setEjercicios(remotos);
         }
       })
       .catch((error) => {
-        console.info('Backend no disponible: se usan las preguntas del frontend.', error.message);
+        console.info('Backend no disponible: se usan las preguntas locales.', error.message);
       });
   }, []);
 
   function empezar(ejeId) {
-    setSesion(crearSesion(ejeId, ejercicios));
+    setSesion(crearSesion(ejeId, ejercicios, ejes));
     setPantalla('practica');
     window.scrollTo({ top: 0 });
   }
@@ -91,7 +99,7 @@ function App() {
   }
 
   if (pantalla === 'practica') {
-    return <Practica sesion={sesion} onTerminar={terminar} onSalir={() => setPantalla('inicio')} />;
+    return <Practica ejes={ejes} sesion={sesion} onTerminar={terminar} onSalir={() => setPantalla('inicio')} />;
   }
 
   if (pantalla === 'resumen') {
@@ -107,6 +115,7 @@ function App() {
 
   return (
     <Inicio
+      ejes={ejes}
       dominados={dominados}
       ejercicios={ejercicios}
       onElegirEje={empezar}

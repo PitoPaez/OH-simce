@@ -1,10 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import './App.css';
 import { obtenerEjercicios } from './services/ejercicioService.js';
 import { obtenerAsignaturas } from './services/asignaturaService.js';
 import Inicio from './components/Inicio.jsx';
 import Practica from './components/Practica.jsx';
 import Resumen from './components/Resumen.jsx';
+import IngresoEstudiante from './components/cuentas/IngresoEstudiante.jsx';
+import IngresoProfesor from './components/cuentas/IngresoProfesor.jsx';
+import PanelProfesor from './components/cuentas/PanelProfesor.jsx';
+import { cerrarSesion, guardarSesion, leerSesion } from './services/api.js';
 
 const CLAVE_PROGRESO = 'oh-simce-progreso';
 const PREGUNTAS_MIXTA = 6;
@@ -52,7 +56,26 @@ function crearSesion(ejeId, ejercicios, ejes) {
   };
 }
 
+// El QR del curso lleva a esta página con ?curso=CODIGO.
+// Vista de prueba del fondo: ?fondo=boceto muestra la ilustración en vez del fondo animado.
+function fondoElegido() {
+  return new URLSearchParams(window.location.search).get('fondo') === 'boceto' ? 'boceto' : 'animado';
+}
+
+function codigoDelQr() {
+  return new URLSearchParams(window.location.search).get('curso') ?? '';
+}
+
+function quitarCodigoDeLaDireccion() {
+  if (window.location.search) {
+    window.history.replaceState(null, '', window.location.pathname);
+  }
+}
+
 function App() {
+  // cuenta: la sesión iniciada { token, usuario } (no confundir con "sesion", que es la práctica en curso).
+  const [cuenta, setCuenta] = useState(leerSesion);
+  const [ingresoProfesor, setIngresoProfesor] = useState(false);
   const [pantalla, setPantalla] = useState('inicio');
   const [sesion, setSesion] = useState(null);
   const [resultados, setResultados] = useState([]);
@@ -80,6 +103,27 @@ function App() {
       });
   }, []);
 
+  const salir = useCallback(() => {
+    cerrarSesion();
+    setCuenta(null);
+    setIngresoProfesor(false);
+    setPantalla('inicio');
+  }, []);
+
+  // Si el token venció, se vuelve al ingreso.
+  useEffect(() => {
+    window.addEventListener('sesion-vencida', salir);
+    return () => window.removeEventListener('sesion-vencida', salir);
+  }, [salir]);
+
+  function entrar(nueva) {
+    guardarSesion(nueva);
+    setCuenta(nueva);
+    setIngresoProfesor(false);
+    quitarCodigoDeLaDireccion();
+    window.scrollTo({ top: 0 });
+  }
+
   function empezar(ejeId) {
     setSesion(crearSesion(ejeId, ejercicios, ejes));
     setPantalla('practica');
@@ -98,6 +142,29 @@ function App() {
     window.scrollTo({ top: 0 });
   }
 
+  if (!cuenta) {
+    return ingresoProfesor ? (
+      <IngresoProfesor onEntrar={entrar} onVolver={() => setIngresoProfesor(false)} />
+    ) : (
+      <IngresoEstudiante codigoInicial={codigoDelQr()} fondo={fondoElegido()} onEntrar={entrar} onSoyProfesor={() => setIngresoProfesor(true)} />
+    );
+  }
+
+  if (cuenta.usuario.rol === 'PROFESOR') {
+    return <PanelProfesor sesion={cuenta} onSalir={salir} />;
+  }
+
+  if (cuenta.usuario.rol !== 'ESTUDIANTE') {
+    return (
+      <main className="pagina">
+        <p>Esta página es para estudiantes y profesores.</p>
+        <button type="button" className="boton boton--principal" onClick={salir}>
+          Cerrar sesión
+        </button>
+      </main>
+    );
+  }
+
   if (pantalla === 'practica') {
     return <Practica ejes={ejes} sesion={sesion} onTerminar={terminar} onSalir={() => setPantalla('inicio')} />;
   }
@@ -114,13 +181,21 @@ function App() {
   }
 
   return (
-    <Inicio
+    <>
+      <div className="barra-estudiante">
+        <span>Hola, {cuenta.usuario.nombres.split(' ')[0]}</span>
+        <button type="button" className="boton boton--texto" onClick={salir}>
+          Salir
+        </button>
+      </div>
+      <Inicio
       ejes={ejes}
       dominados={dominados}
       ejercicios={ejercicios}
       onElegirEje={empezar}
       onPracticaMixta={() => empezar(null)}
-    />
+      />
+    </>
   );
 }
 

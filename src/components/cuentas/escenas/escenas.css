@@ -1,0 +1,500 @@
+/* Fondo animado del ingreso de estudiantes: una escena panorámica (parque y escuela) en
+   perspectiva de un punto, detrás del formulario y a pantalla completa. */
+
+.ingreso-escenario {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* La línea rosada del cuaderno no se dibuja sobre la escena. */
+body:has(.ingreso-fondo)::before {
+  display: none;
+}
+
+.ingreso-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(#a9dbff, #dff2ff 48%, #8fcf68 48%);
+}
+
+.ingreso-fondo__dibujo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Velo suave al centro para que el formulario se lea bien. */
+.ingreso-fondo__velo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse min(400px, 62vw) 78% at 50% 46%,
+    rgb(255 255 255 / 0.72),
+    rgb(255 255 255 / 0.45) 55%,
+    rgb(255 255 255 / 0) 100%
+  );
+}
+
+.ingreso-escenario > .ingreso {
+  position: relative;
+}
+
+/* Encabezado y enlace del profesor sobre una "etiqueta" blanca, legibles sobre el cielo y el camino. */
+.ingreso-escenario .ingreso__encabezado {
+  padding: 14px 22px 16px;
+  border-radius: var(--radio);
+  background: rgb(255 255 255 / 0.86);
+  box-shadow: 0 4px 18px rgb(34 48 90 / 0.08);
+}
+
+.ingreso-escenario .ingreso__encabezado .marca {
+  margin-bottom: 4px;
+}
+
+.ingreso-escenario .tarjeta-cuenta {
+  box-shadow: 0 10px 30px rgb(34 48 90 / 0.14);
+}
+
+.ingreso-escenario .ingreso__pie .boton--texto {
+  border-radius: 999px;
+  padding-inline: 18px;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--tinta);
+}
+
+/* En celulares verticales la escena baja a la parte inferior y se ve más completa;
+   arriba sigue el cielo. Manda el formulario. */
+@media (max-aspect-ratio: 3/4) {
+  .ingreso-fondo {
+    background: #a9dbff;
+  }
+
+  .ingreso-fondo__dibujo {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: auto;
+    height: 52%;
+    aspect-ratio: 16 / 9;
+    transform: translateX(-50%);
+  }
+
+  .ingreso-fondo__velo {
+    background: rgb(255 255 255 / 0.3);
+  }
+}
+
+/* ---------- Cielo ---------- */
+.fondo__rayos {
+  transform-origin: 400px 118px;
+  animation: fondo-girar 30s linear infinite;
+}
+
+.fondo__nube {
+  animation: fondo-nube 70s linear infinite;
+}
+
+.fondo__nube--1 {
+  animation-delay: -20s;
+}
+
+.fondo__nube--2 {
+  animation-duration: 90s;
+  animation-delay: -40s;
+}
+
+.fondo__nube--3 {
+  animation-duration: 80s;
+  animation-delay: -60s;
+}
+
+.fondo__pajaros {
+  animation: fondo-pajaros 26s linear infinite;
+}
+
+.fondo__pajaro {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fondo-aletear-pajaro 0.6s ease-in-out infinite alternate;
+}
+
+/* ---------- Parque ---------- */
+.fondo__copa {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fondo-mecer 6s ease-in-out infinite;
+}
+
+.fondo__flor {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fondo-mecer 3.5s ease-in-out infinite;
+}
+
+.fondo__cabeza {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fondo-asentir 4s ease-in-out infinite;
+}
+
+.fondo__ojos {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fondo-pestanear 5s infinite;
+}
+
+.fondo__hoja {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: fondo-hoja 4s ease-in-out infinite;
+}
+
+.fondo__libro-num {
+  fill: #8a96b8;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.fondo__mariposa {
+  animation: fondo-mariposa 14s ease-in-out infinite;
+}
+
+.fondo__alas {
+  animation: fondo-aletear 0.22s ease-in-out infinite alternate;
+}
+
+/* ---------- Escuela ---------- */
+.fondo__letrero {
+  fill: #fff;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 6px;
+}
+
+.fondo__tiza {
+  fill: #f7f7ef;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.fondo__tiza--chica {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.fondo__pregunta {
+  animation: fondo-escribir 0.6s ease-out both;
+}
+
+.fondo__brazo-profe {
+  transform-box: fill-box;
+  transform-origin: 92% 94%;
+  animation: fondo-senalar 3.2s ease-in-out infinite;
+}
+
+.fondo__brazo {
+  /* Abajo queda oculto tras el cuerpo; al levantarlo se estira sobre la cabeza. */
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transform: rotate(0) scaleY(0.4);
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.fondo__brazo--arriba {
+  transform: rotate(172deg) scaleY(1);
+}
+
+.fondo__globo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fondo-aparecer 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.fondo__globo-texto {
+  fill: var(--tinta);
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.fondo__globo-texto--chico {
+  font-size: 18px;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes fondo-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fondo-nube {
+  from {
+    transform: translateX(-500px);
+  }
+  to {
+    transform: translateX(1700px);
+  }
+}
+
+@keyframes fondo-pajaros {
+  from {
+    transform: translate(-700px, 40px);
+  }
+  to {
+    transform: translate(1200px, -60px);
+  }
+}
+
+@keyframes fondo-aletear-pajaro {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(-0.6);
+  }
+}
+
+@keyframes fondo-mecer {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes fondo-asentir {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes fondo-pestanear {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes fondo-hoja {
+  0%,
+  35% {
+    transform: scaleX(1);
+  }
+  65%,
+  100% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes fondo-mariposa {
+  0% {
+    transform: translate(470px, 560px);
+  }
+  25% {
+    transform: translate(330px, 500px);
+  }
+  50% {
+    transform: translate(200px, 590px);
+  }
+  75% {
+    transform: translate(360px, 620px);
+  }
+  100% {
+    transform: translate(470px, 560px);
+  }
+}
+
+@keyframes fondo-aletear {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.3);
+  }
+}
+
+@keyframes fondo-escribir {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes fondo-senalar {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes fondo-aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Quien pide menos movimiento ve la escena quieta. */
+@media (prefers-reduced-motion: reduce) {
+  .ingreso-fondo *,
+  .ingreso-fondo *::before,
+  .ingreso-fondo *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Vista con el boceto ilustrado (?fondo=boceto) ---------- */
+.ingreso-fondo--boceto {
+  background: linear-gradient(#7fb4e0, #cfe4f2 50%, #6f9a4a 50%);
+}
+
+.ingreso-fondo__imagen {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .ingreso-fondo--boceto {
+    background: linear-gradient(#7fb2df, #b9d6ec 70%, #cfe3f1);
+  }
+
+  /* El borde superior de la ilustración se funde con el cielo. */
+  .ingreso-fondo--boceto .ingreso-fondo__imagen {
+    -webkit-mask-image: linear-gradient(transparent, #000 22%);
+    mask-image: linear-gradient(transparent, #000 22%);
+  }
+}
+
+/* Niños del parque: la niña da vuelta la hoja, explica y el niño responde. */
+.boceto__globo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: boceto-globo 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.boceto__globo-texto {
+  fill: #3b2a20;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@keyframes boceto-globo {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* El niño escribe en su cuaderno: la mano con el lápiz se mueve poquito, como al escribir. */
+.boceto__lapiz--escribe {
+  animation: boceto-escribir 1.8s ease-in-out infinite;
+}
+
+@keyframes boceto-escribir {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  12% {
+    transform: translate(0.7px, 0.5px) rotate(-2deg);
+  }
+  24% {
+    transform: translate(1.4px, 0) rotate(1deg);
+  }
+  36% {
+    transform: translate(2.1px, 0.6px) rotate(-2deg);
+  }
+  48% {
+    transform: translate(2.8px, 0.1px) rotate(1deg);
+  }
+  62% {
+    transform: translate(1.6px, 1.2px) rotate(0deg);
+  }
+  78% {
+    transform: translate(0.6px, 0.8px) rotate(-1deg);
+  }
+}
+
+.boceto__lapiz {
+  transform-box: fill-box;
+  transform-origin: 30% 80%;
+}
+
+/* Agua del boceto: ondas al pie de la cascada y destellos de sol. */
+.boceto__onda {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.75);
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: boceto-onda 3.3s ease-out infinite;
+}
+
+@keyframes boceto-onda {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+.boceto__destello {
+  fill: #fffbe8;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: boceto-destello 3.2s ease-in-out infinite;
+}
+
+@keyframes boceto-destello {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  75% {
+    opacity: 0.95;
+    transform: scale(1) rotate(20deg);
+  }
+}

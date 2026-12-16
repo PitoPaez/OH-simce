@@ -1,0 +1,565 @@
+/* Ingreso de estudiantes y pestaña del profesor. Usa los tokens de index.css (cuaderno cuadriculado). */
+
+/* ---------- Piezas comunes ---------- */
+.tarjeta-cuenta {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.tarjeta-cuenta h2,
+.tarjeta-cuenta h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.campo-cuenta {
+  display: grid;
+  gap: 4px;
+}
+
+.campo-cuenta__etiqueta {
+  font-weight: 700;
+}
+
+.campo-cuenta__ayuda {
+  color: var(--tinta-suave);
+  font-size: 1rem;
+}
+
+.campo-cuenta__entrada {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--tinta);
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+}
+
+.campo-cuenta__entrada:focus {
+  border-color: var(--tinta);
+  outline: none;
+}
+
+.campo-cuenta__entrada--codigo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.campo-cuenta__entrada--pin {
+  max-width: 220px;
+  font-size: 2rem;
+  letter-spacing: 0.5em;
+  text-align: center;
+}
+
+.campo-cuenta__entrada--area {
+  min-height: 160px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.fila-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.boton--ancho {
+  width: 100%;
+}
+
+.boton--chico {
+  min-height: 44px;
+  padding: 6px 16px;
+  font-size: 1rem;
+}
+
+.boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.boton--peligro {
+  color: #b3261e;
+}
+
+.texto-suave {
+  color: var(--tinta-suave);
+}
+
+.aviso {
+  display: grid;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #eef3fb;
+  border-left: 5px solid var(--tinta-suave);
+}
+
+.aviso--error {
+  background: #fdecea;
+  border-left-color: #b3261e;
+}
+
+.aviso--alerta {
+  background: var(--revisar-fondo);
+  border-left-color: var(--revisar);
+}
+
+.aviso--exito {
+  background: var(--logrado-fondo);
+  border-left-color: var(--logrado);
+}
+
+.aviso .boton--texto {
+  justify-self: start;
+  padding-left: 0;
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Ingreso del estudiante ---------- */
+.ingreso {
+  max-width: 480px;
+  display: grid;
+  gap: 24px;
+}
+
+.ingreso__encabezado h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-top: 8px;
+}
+
+.ingreso__curso {
+  display: grid;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #eef3fb;
+}
+
+.ingreso__curso-nombre {
+  font-weight: 700;
+}
+
+.ingreso__curso-colegio {
+  color: var(--tinta-suave);
+  font-size: 1rem;
+}
+
+.ingreso__quien {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.ingreso form,
+.ingreso .tarjeta-cuenta > div {
+  display: grid;
+  gap: 16px;
+}
+
+.ingreso__pie {
+  text-align: center;
+}
+
+.casilla-numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.casilla-numeros__boton {
+  width: 72px;
+  height: 72px;
+  font-size: 2rem;
+  font-weight: 700;
+  background: var(--blanco);
+  border: 3px solid var(--tinta);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.casilla-numeros__boton:hover {
+  background: var(--resaltador);
+}
+
+/* ---------- Pestaña del profesor ---------- */
+.panel-profe__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--blanco);
+  border-bottom: 2px solid var(--borde);
+}
+
+.panel-profe__usuario {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.panel-profe__cuerpo {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+@media (max-width: 860px) {
+  .panel-profe__cuerpo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel-profe__titulo-lateral {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.panel-profe__cursos {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.lista-cursos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.lista-cursos__boton {
+  display: grid;
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.lista-cursos__boton--activo {
+  border-color: var(--tinta);
+  box-shadow: inset 5px 0 0 var(--tinta);
+}
+
+.lista-cursos__nombre {
+  font-weight: 700;
+}
+
+.lista-cursos__colegio {
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+}
+
+.panel-profe__principal {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  min-width: 0;
+}
+
+.curso {
+  display: grid;
+  gap: 20px;
+}
+
+.curso__encabezado h1 {
+  font-size: 1.75rem;
+}
+
+.codigo-curso {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .codigo-curso {
+    grid-template-columns: 1fr;
+  }
+}
+
+.codigo-curso__texto {
+  display: grid;
+  gap: 8px;
+}
+
+.codigo-curso__codigo {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.qr-grande {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: var(--blanco);
+}
+
+.qr-grande__codigo {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+}
+
+.estudiantes {
+  display: grid;
+  gap: 16px;
+}
+
+.estudiantes__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.estudiantes__encabezado h2 {
+  font-size: 1.35rem;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  background: var(--blanco);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--cuadricula);
+  vertical-align: middle;
+}
+
+.tabla th {
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+  background: #f5f8fc;
+}
+
+.tabla tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla__usuario {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tabla__acciones {
+  white-space: nowrap;
+}
+
+.tabla__acciones .boton--texto {
+  min-height: 36px;
+  padding: 4px 6px;
+  font-size: 0.95rem;
+}
+
+.etiqueta-numero {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  margin-left: 6px;
+  padding: 0 6px;
+  color: #fff;
+  background: var(--tinta);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.estado {
+  color: var(--tinta-suave);
+}
+
+.estado--bloqueado {
+  padding: 2px 10px;
+  color: var(--revisar);
+  background: var(--revisar-fondo);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.celda-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.celda-pin__valor {
+  min-width: 4.5em;
+  font-family: ui-monospace, 'Consolas', monospace;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.celda-pin__ojo {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: none;
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.celda-pin__ojo .icono {
+  width: 20px;
+  height: 20px;
+  fill: none;
+}
+
+.celda-pin__error {
+  color: #b3261e;
+  font-size: 0.85rem;
+}
+
+.inactivos summary {
+  cursor: pointer;
+  color: var(--tinta-suave);
+}
+
+.inactivos ul {
+  margin: 8px 0 0;
+}
+
+/* ---------- Credenciales para imprimir ---------- */
+.credenciales {
+  display: grid;
+  gap: 16px;
+}
+
+.credenciales__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.credenciales__hoja {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.credencial {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  background: var(--blanco);
+  border: 2px dashed var(--tinta-suave);
+  border-radius: 10px;
+  break-inside: avoid;
+}
+
+.credencial p {
+  display: grid;
+}
+
+.credencial__titulo {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.credencial__etiqueta {
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+}
+
+.credencial__dato {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.credencial__dato--pin {
+  letter-spacing: 0.3em;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  body::before,
+  .no-imprimir,
+  .panel-profe__cursos {
+    display: none !important;
+  }
+
+  .panel-profe__cuerpo {
+    display: block;
+    padding: 0;
+  }
+
+  .credenciales__hoja {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Barra del estudiante (arriba del inicio) ---------- */
+.barra-estudiante {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 20px 0;
+  font-weight: 700;
+}
+
+/* En la pestaña del profesor, la línea de margen del cuaderno cruzaría la lista de cursos. */
+body:has(.panel-profe)::before {
+  display: none;
+}
+
+.estado {
+  white-space: nowrap;
+}

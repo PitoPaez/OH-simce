@@ -1,7 +1,6 @@
-import { EJES } from '../data/ejercicios.js';
 import Cuadritos from './Cuadritos.jsx';
 
-export default function Inicio({ dominados, ejercicios: todos, onElegirEje, onPracticaMixta }) {
+export default function Inicio({ ejes = [], dominados, ejercicios: todos, onElegirEje, onPracticaMixta }) {
   return (
     <main className="pagina inicio">
       <header className="inicio__encabezado">
@@ -14,7 +13,7 @@ export default function Inicio({ dominados, ejercicios: todos, onElegirEje, onPr
       </header>
 
       <ul className="indice">
-        {EJES.map((eje) => {
+        {ejes.map((eje) => {
           const ejercicios = todos.filter((e) => e.eje === eje.id);
           const logrados = ejercicios.filter((e) => dominados[e.id]).length;
           return (

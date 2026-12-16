@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { EJES } from '../data/ejercicios.js';
 import { textoPlano } from '../lib/formato.js';
 import Cuadritos from './Cuadritos.jsx';
 import Visual from './Visual.jsx';
@@ -328,11 +327,11 @@ function Pregunta({ ejercicio: original, esUltima, onSiguiente }) {
   );
 }
 
-export default function Practica({ sesion, onTerminar, onSalir }) {
+export default function Practica({ ejes = [], sesion, onTerminar, onSalir }) {
   const [indice, setIndice] = useState(0);
   const [historial, setHistorial] = useState({});
   const ejercicio = sesion.ejercicios[indice];
-  const eje = EJES.find((e) => e.id === ejercicio.eje);
+  const eje = ejes.find((e) => e.id === ejercicio.eje);
   const total = sesion.ejercicios.length;
 
   function siguiente(primerIntento) {
